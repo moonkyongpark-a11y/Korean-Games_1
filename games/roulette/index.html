@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Verb Roulette | Moon's Korean Games</title>
+
+    <!-- 공통 CSS -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <!-- 룰렛 CSS -->
+    <link rel="stylesheet" href="../../assets/css/roulette.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- Header -->
+    <!-- ========================= -->
+
+    <header class="roulette-header">
+
+        <button
+            class="button"
+            onclick="goHome()">
+
+            🏠 Home
+
+        </button>
+
+
+        <div class="logo">
+
+            🎡 Verb Roulette
+
+        </div>
+
+
+        <button
+            class="button"
+            onclick="toggleFullscreen()">
+
+            🖥 Full Screen
+
+        </button>
+
+    </header>
+
+
+
+    <!-- ========================= -->
+    <!-- Roulette -->
+    <!-- ========================= -->
+
+    <main class="roulette-main">
+
+        <div id="rouletteContainer">
+
+            <!-- 화살표 -->
+
+            <div class="pointer"></div>
+
+            <!-- JavaScript가 Canvas를 생성 -->
+
+            <!-- 중앙 SPIN 버튼 -->
+            <button
+                id="spinButton"
+                class="button">
+
+                SPIN
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ========================= -->
+    <!-- Winner -->
+    <!-- ========================= -->
+
+    <section id="winnerPanel">
+
+        <div id="winnerText">
+
+            Ready?
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- Buttons -->
+    <!-- ========================= -->
+
+    <section class="controls">
+
+
+        <button
+            id="shuffleButton"
+            class="button">
+
+            🔀 Shuffle
+
+        </button>
+
+    </section>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- JavaScript -->
+<!-- ========================= -->
+
+<script src="../../assets/js/common.js"></script>
+
+<script src="../../assets/js/roulette.js"></script>
+
+</body>
+
+</html>

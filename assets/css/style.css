@@ -1,0 +1,262 @@
+/* ==========================================
+   Moon's Korean Games - Global Style
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --gold: #FFD54F;
+    --gold-dark: #D4AF37;
+    --dark: #111111;
+    --card: #222222;
+    --white: #ffffff;
+    --gray: #cccccc;
+
+}
+
+html, body {
+
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(circle at top,
+        #3b3b3b 0%,
+        #171717 45%,
+        #050505 100%);
+
+    color: white;
+
+}
+
+/* 배경의 작은 반짝이 */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+    radial-gradient(
+        rgba(255,215,0,.18) 1px,
+        transparent 2px
+    );
+
+    background-size: 28px 28px;
+
+    opacity: .45;
+
+    pointer-events: none;
+
+}
+
+/* ==============================
+      메인 컨테이너
+============================== */
+
+.container{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ==============================
+          로고
+============================== */
+
+.logo{
+
+    font-size:72px;
+
+    font-weight:900;
+
+    color:var(--gold);
+
+    text-shadow:
+
+    0 0 8px gold,
+
+    0 0 20px orange,
+
+    0 0 45px gold;
+
+    margin-bottom:15px;
+
+}
+
+.subtitle{
+
+    font-size:28px;
+
+    color:#dddddd;
+
+    margin-bottom:60px;
+
+}
+
+/* ==============================
+        게임 카드
+============================== */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,260px);
+
+    gap:35px;
+
+}
+
+.card{
+
+    width:260px;
+
+    height:170px;
+
+    border-radius:25px;
+
+    border:3px solid var(--gold-dark);
+
+    background:
+
+    linear-gradient(
+    145deg,
+    #353535,
+    #1d1d1d);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+
+    0 10px 25px rgba(0,0,0,.55),
+
+    0 0 18px rgba(255,215,0,.25);
+
+}
+
+.card:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.04);
+
+    box-shadow:
+
+    0 0 30px gold,
+
+    0 0 60px rgba(255,215,0,.35);
+
+}
+
+.icon{
+
+    font-size:58px;
+
+    margin-bottom:12px;
+
+}
+
+.title{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+/* ==============================
+      버튼 (공통)
+============================== */
+
+.button{
+
+    padding:16px 36px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:black;
+
+    background:linear-gradient(
+        #ffe36e,
+        #d4af37
+    );
+
+    transition:.2s;
+
+    box-shadow:
+
+    0 6px 15px rgba(0,0,0,.45);
+
+}
+
+.button:hover{
+
+    transform:scale(1.05);
+
+}
+
+.button:active{
+
+    transform:scale(.98);
+
+}
+
+/* ==============================
+        Footer
+============================== */
+
+footer{
+
+    position:absolute;
+
+    bottom:18px;
+
+    color:#999;
+
+    font-size:15px;
+
+}

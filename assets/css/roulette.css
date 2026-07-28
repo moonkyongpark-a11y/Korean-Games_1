@@ -1,0 +1,376 @@
+/* ==========================================
+   Moon's Korean Games
+   Verb Roulette Style
+========================================== */
+
+/* ---------- Header ---------- */
+
+.roulette-header{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 40px;
+
+}
+
+/* ---------- Main ---------- */
+
+.roulette-main{
+
+    flex:1;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ---------- Roulette ---------- */
+
+#rouletteContainer{
+
+    width:650px;
+
+    height:650px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+}
+
+/* Canvas */
+
+#wheelCanvas{
+
+    width:620px;
+
+    height:620px;
+
+    border-radius:50%;
+
+    border:10px solid #FFD54F;
+
+    background:#222;
+
+    box-shadow:
+        0 0 25px gold,
+        0 0 80px rgba(255,215,0,.45),
+        inset 0 0 40px rgba(255,255,255,.08);
+
+}
+
+/* ---------- Pointer ---------- */
+
+.pointer{
+
+    position:absolute;
+
+    top:-18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:0;
+
+    height:0;
+
+    border-left:22px solid transparent;
+
+    border-right:22px solid transparent;
+
+    border-top:50px solid #ff3b30;
+
+    filter:drop-shadow(0 0 8px red);
+
+    z-index:10;
+
+}
+
+/* ---------- Winner ---------- */
+
+#winnerPanel{
+
+    margin-top:25px;
+
+    width:700px;
+
+    min-height:90px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#winnerText{
+
+    font-size:54px;
+
+    font-weight:900;
+
+    color:#FFD54F;
+
+    text-shadow:
+
+        0 0 12px gold,
+
+        0 0 35px orange;
+
+}
+
+/* ---------- Controls ---------- */
+
+.controls{
+
+    margin-top:35px;
+
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:45px;
+
+}
+
+.controls .button{
+
+    min-width:180px;
+
+    font-size:24px;
+
+}
+
+/* ---------- Spin (Center of the wheel) ---------- */
+
+#spinButton{
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 92px;
+
+    height: 92px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle, #ffe36e 0%, #d4af37 100%);
+
+    border: 4px solid #fff;
+
+    color: #111;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow: 
+
+        0 0 15px rgba(255, 213, 79, 0.6),
+
+        0 4px 10px rgba(0, 0, 0, 0.5),
+
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+
+    z-index: 20;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease, box-shadow 0.2s ease;
+
+    user-select: none;
+
+    padding: 0;
+
+}
+
+#spinButton:hover{
+
+    transform: translate(-50%, -50%) scale(1.08);
+
+    background: radial-gradient(circle, #ffffff 0%, #ffe36e 100%);
+
+    box-shadow: 
+
+        0 0 25px rgba(255, 213, 79, 0.9),
+
+        0 6px 15px rgba(0, 0, 0, 0.6);
+
+    color: #000;
+
+}
+
+#spinButton:active{
+
+    transform: translate(-50%, -50%) scale(0.95);
+
+    box-shadow: 
+
+        0 0 10px rgba(255, 213, 79, 0.4),
+
+        0 2px 5px rgba(0, 0, 0, 0.4);
+
+}
+
+#spinButton.spinning {
+
+    background: radial-gradient(circle, #555 0%, #333 100%);
+
+    border-color: #555;
+
+    color: #777;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    pointer-events: none;
+
+}
+
+/* ---------- Shuffle ---------- */
+
+#shuffleButton{
+
+    background:
+
+    linear-gradient(
+        #87CEEB,
+        #4AA3D8
+    );
+
+    color:white;
+
+}
+
+#shuffleButton:hover{
+
+    box-shadow:
+
+        0 0 25px skyblue;
+
+}
+
+/* ---------- Floating Animation ---------- */
+
+@keyframes floatWheel{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+#rouletteContainer{
+
+    animation:floatWheel 4s ease-in-out infinite;
+
+}
+
+/* ---------- Winner Animation ---------- */
+
+@keyframes winnerGlow{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.winner-animation{
+
+    animation:winnerGlow .7s infinite;
+
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:1000px){
+
+    #rouletteContainer{
+
+        width:90vw;
+
+        height:90vw;
+
+    }
+
+    #wheelCanvas{
+
+        width:85vw;
+
+        height:85vw;
+
+    }
+
+    #winnerText{
+
+        font-size:38px;
+
+    }
+
+    .controls{
+
+        flex-direction:column;
+
+    }
+
+}
